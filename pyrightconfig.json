@@ -1,0 +1,9 @@
+{
+  "include": ["app.py", "phishguard", "tests"],
+  "exclude": ["instance", "__pycache__"],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "basic",
+  "executionEnvironments": [
+    {"root": ".", "extraPaths": ["."]}
+  ]
+}

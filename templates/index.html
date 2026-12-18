@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111d">
+  <meta name="description" content="PhishGuard — defensive phishing analysis for suspicious URLs and email content. Analyzed URLs are never opened.">
+  <title>PhishGuard · Security analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="PhishGuard home" data-nav="dashboard">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 27 8v7.1c0 7-4.7 11.6-11 13.8C9.7 26.7 5 22.1 5 15.1V8l11-4.5Z"/><path d="m10.8 15.8 3.4 3.3 7.2-7.1"/></svg></span>
+        <span class="brand-name">phish<span>guard</span><small>DEFENSIVE INTELLIGENCE</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-nav="dashboard"><span class="nav-icon">⌂</span><span>Overview</span><span class="nav-arrow">›</span></button>
+        <button class="nav-item" data-nav="url"><span class="nav-icon">↗</span><span>URL scanner</span><span class="nav-count">01</span></button>
+        <button class="nav-item" data-nav="email"><span class="nav-icon">✉</span><span>Email analyzer</span></button>
+        <button class="nav-item" data-nav="history"><span class="nav-icon">◷</span><span>Scan history</span><span class="nav-count" id="historyNavCount">00</span></button>
+        <button class="nav-item" data-nav="intel"><span class="nav-icon">◎</span><span>Threat intelligence</span></button>
+        <button class="nav-item" data-nav="reports"><span class="nav-icon">▤</span><span>Reports</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-safety">
+        <div class="safety-icon"><span></span></div>
+        <div><strong>Safe analysis mode</strong><p>Links are never opened or downloaded.</p></div>
+      </div>
+      <div class="sidebar-footer"><span class="online-dot"></span> LOCAL ANALYSIS ENGINE <span class="version">v1.0</span></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="crumb"><span>PHISHGUARD</span><i>/</i><strong id="pageLabel">Overview</strong></div>
+        <div class="topbar-right"><span class="local-status"><span class="online-dot"></span> System operational</span><span class="topbar-divider"></span><span class="user-avatar">PG</span><span class="operator-label">Analyst workspace</span><button class="mobile-menu" id="menuButton" aria-label="Open navigation">☰</button></div>
+      </header>
+
+      <div class="content-area">
+        <section class="view is-active" data-view="dashboard">
+          <div class="page-heading heading-row">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> SECURITY OPERATIONS / OVERVIEW</div><h1>Threat <span>overview</span></h1><p class="heading-copy">A clear first look at suspicious links and messages.</p></div>
+            <div class="heading-date"><span class="tiny-live"></span><div><strong>ANALYSIS READY</strong><small>Heuristics running locally</small></div></div>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card metric-primary"><div class="metric-top"><span>Total scans</span><span class="metric-symbol">⌁</span></div><div class="metric-value" id="statTotal">0</div><div class="metric-note"><span class="metric-live-dot"></span> All time in local history</div><div class="metric-line line-green"></div></article>
+            <article class="metric-card"><div class="metric-top"><span>High risk</span><span class="metric-symbol risk-icon-high">!</span></div><div class="metric-value" id="statHigh">0</div><div class="metric-note">Needs careful review</div><div class="metric-line line-red"></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Medium risk</span><span class="metric-symbol risk-icon-medium">◒</span></div><div class="metric-value" id="statMedium">0</div><div class="metric-note">Proceed with caution</div><div class="metric-line line-amber"></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Low risk</span><span class="metric-symbol risk-icon-low">✓</span></div><div class="metric-value" id="statLow">0</div><div class="metric-note">No strong indicators found</div><div class="metric-line line-blue"></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel quick-panel">
+              <div class="panel-heading"><div><div class="eyebrow">QUICK ANALYSIS</div><h2>Inspect a URL</h2></div><span class="panel-index">01 <i>/</i> URL</span></div>
+              <p class="panel-copy">Paste a suspicious link. PhishGuard checks its structure without opening it.</p>
+              <form class="url-form scan-form" autocomplete="off">
+                <label class="field-label" for="urlInputHome">URL OR DOMAIN</label>
+                <div class="url-input-wrap"><span class="input-prefix">↗</span><input id="urlInputHome" name="url" type="text" placeholder="https://example.com/login" spellcheck="false" autocapitalize="off" required><button class="scan-button" type="submit"><span class="button-scan-icon">⌕</span> Analyze link <span class="button-arrow">→</span></button></div>
+                <div class="form-foot"><span><span class="lock-mini">▣</span> Never opened · no downloads</span><span>HTTPS <b>·</b> DNS <b>·</b> Domain signals</span></div>
+              </form>
+              <div class="url-results result-holder"></div>
+              <div class="quick-bottom"><span class="mini-shield">◇</span><span>Scores explain what was flagged, not whether a link is definitively safe.</span><button data-nav="url" class="text-link">Full scanner <b>→</b></button></div>
+            </article>
+            <article class="panel activity-panel">
+              <div class="panel-heading"><div><div class="eyebrow">LOCAL HISTORY</div><h2>Recent activity</h2></div><button class="icon-button" data-nav="history" aria-label="View scan history">↗</button></div>
+              <div id="recentActivity" class="activity-list"><div class="empty-state compact"><span class="empty-glyph">⌁</span><strong>No scans yet</strong><p>Your recent analyses will appear here.</p></div></div>
+              <button class="panel-bottom-link" data-nav="history">View all scan history <span>→</span></button>
+            </article>
+          </div>
+          <div class="bottom-grid">
+            <article class="panel signal-panel"><div class="signal-copy"><div class="eyebrow">HOW TO READ THE SIGNAL</div><h2>Warnings are leads,<br>not verdicts.</h2><p>Heuristic analysis spots patterns commonly found in phishing. A low score is never a safety guarantee.</p><button data-nav="url" class="outline-button">Explore the scanner <span>→</span></button></div><div class="signal-rings"><div class="ring ring-outer"></div><div class="ring ring-middle"></div><div class="ring ring-inner"><span>PG</span></div><i class="ring-point point-one"></i><i class="ring-point point-two"></i><i class="ring-point point-three"></i><div class="ring-caption">SIGNAL<br><b>DETECTED</b></div></div></article>
+            <article class="panel intel-mini"><div class="intel-mini-top"><span class="intel-icon">◎</span><span class="intel-tag">OPTIONAL LOOKUP</span></div><h3>Threat intelligence</h3><p>Check an existing VirusTotal URL report. Your key is used for one request and never stored.</p><button data-nav="intel" class="text-link">Open VirusTotal lookup <b>→</b></button><div class="intel-mini-grid"><span>EXTERNAL DATA</span><span>USER-OWNED KEY</span><span>NO AUTO-SUBMISSION</span></div></article>
+          </div>
+          <div class="footnote"><span>PhishGuard is a defensive aid, not a substitute for security review.</span><span>LOCAL HISTORY · SQLITE</span></div>
+        </section>
+
+        <section class="view" data-view="url">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> ANALYSIS MODULE / 01</div><h1>URL <span>scanner</span></h1><p class="heading-copy">Review link structure, domain signals, and phishing indicators.</p></div>
+          <div class="scanner-layout">
+            <article class="panel scanner-main"><div class="panel-heading"><div><div class="eyebrow">PASSIVE LINK INSPECTION</div><h2>Analyze a suspicious URL</h2></div><span class="safe-chip"><span class="online-dot"></span> SAFE MODE</span></div>
+              <p class="panel-copy">The URL is parsed and assessed without loading the destination. Domain age and DNS lookups query public data providers only.</p>
+              <form class="url-form scan-form" autocomplete="off"><label class="field-label" for="urlInputFull">PASTE URL</label><div class="url-input-wrap full-input"><span class="input-prefix">↗</span><input id="urlInputFull" name="url" type="text" placeholder="https://example.com/sign-in" spellcheck="false" autocapitalize="off" required><button class="scan-button" type="submit">Analyze URL <span class="button-arrow">→</span></button></div><div class="form-foot"><span>Accepted: HTTP / HTTPS</span><span>Max 4,096 characters</span></div></form>
+              <div class="url-results result-holder"></div>
+            </article>
+            <aside class="panel methodology"><div class="eyebrow">SIGNALS CHECKED</div><h3>What gets reviewed</h3><div class="check-list"><div><span class="check-num">01</span><span><b>Host structure</b><small>IP host · subdomains · punycode</small></span></div><div><span class="check-num">02</span><span><b>Link patterns</b><small>Shorteners · encoding · length</small></span></div><div><span class="check-num">03</span><span><b>Domain context</b><small>DNS records · registration age</small></span></div><div><span class="check-num">04</span><span><b>Connection scheme</b><small>HTTP versus HTTPS (no request)</small></span></div></div><div class="method-note"><span>ⓘ</span><p>HTTPS encrypts a connection; it does not prove the destination is trustworthy.</p></div></aside>
+          </div>
+        </section>
+
+        <section class="view" data-view="email">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> ANALYSIS MODULE / 02</div><h1>Email <span>analyzer</span></h1><p class="heading-copy">Spot urgency, credential requests, and suspicious links in a message.</p></div>
+          <div class="email-layout"><article class="panel email-main"><div class="panel-heading"><div><div class="eyebrow">MESSAGE INSPECTION</div><h2>Paste message content</h2></div><span class="safe-chip">LOCAL TEXT ANALYSIS</span></div><div class="privacy-callout"><span>!</span><p>Do not paste passwords, one-time codes, or other secrets. Email content is saved in local scan history.</p></div><form id="emailForm"><label class="field-label" for="emailSubject">SUBJECT <span class="optional-label">OPTIONAL</span></label><input id="emailSubject" class="text-input" type="text" maxlength="300" placeholder="e.g. Action required: account verification"><label class="field-label body-label" for="emailBody">MESSAGE BODY</label><textarea id="emailBody" class="email-textarea" maxlength="30000" placeholder="Paste the email subject and message body here…" required></textarea><div class="form-foot"><span>Links are scored locally and never opened</span><span id="emailCharCount">0 / 30,000</span></div><button class="scan-button email-submit" type="submit"><span class="button-scan-icon">⌕</span> Analyze message <span class="button-arrow">→</span></button></form><div id="emailResults" class="result-holder"></div></article><aside class="panel methodology"><div class="eyebrow">SOCIAL ENGINEERING SIGNALS</div><h3>What gets reviewed</h3><div class="check-list"><div><span class="check-num">01</span><span><b>Urgency pressure</b><small>Immediate action · deadlines</small></span></div><div><span class="check-num">02</span><span><b>Threat language</b><small>Suspension · closure · lockout</small></span></div><div><span class="check-num">03</span><span><b>Sensitive requests</b><small>Password · codes · payment data</small></span></div><div><span class="check-num">04</span><span><b>Embedded links</b><small>Local structure-only assessment</small></span></div></div><div class="method-note"><span>ⓘ</span><p>A convincing message can contain no obvious red flags. Verify requests through a separate trusted channel.</p></div></aside></div>
+        </section>
+
+        <section class="view" data-view="history">
+          <div class="page-heading heading-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> LOCAL RECORDS / SQLITE</div><h1>Scan <span>history</span></h1><p class="heading-copy">Review, export, or remove scans saved on this installation.</p></div><button id="refreshHistory" class="outline-button">↻ Refresh</button></div>
+          <article class="panel table-panel"><div class="table-toolbar"><div><h2>Recent scans</h2><p>Stored in local SQLite · maximum 100 shown</p></div><span class="table-count" id="historyCount">0 RECORDS</span></div><div class="table-scroll"><table><thead><tr><th>TYPE</th><th>ANALYZED INPUT</th><th>RISK SCORE</th><th>ASSESSMENT</th><th>DATE</th><th></th></tr></thead><tbody id="historyRows"><tr><td colspan="6"><div class="empty-state"><span class="empty-glyph">◷</span><strong>No saved scans</strong><p>URL and email analyses will be listed here.</p></div></td></tr></tbody></table></div></article>
+          <div class="table-privacy"><span>ⓘ</span> History is stored locally on the app server and can be deleted at any time.</div>
+        </section>
+
+        <section class="view" data-view="intel">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> OPTIONAL ENRICHMENT / THIRD PARTY</div><h1>Threat <span>intelligence</span></h1><p class="heading-copy">Look up an existing VirusTotal report. PhishGuard will not submit a new scan.</p></div>
+          <div class="intel-layout"><article class="panel intel-form-panel"><div class="intel-provider"><div class="vt-mark">VT</div><div><div class="eyebrow">PROVIDER / VIRUSTOTAL</div><h2>Existing report lookup</h2></div><span class="provider-live">API v3</span></div><div class="privacy-callout info"><span>i</span><p>Your API key is sent securely in the request header for this lookup only. It is never saved to browser storage or scan history. VirusTotal will receive the URL you query.</p></div><form id="vtForm"><label class="field-label" for="vtUrl">URL TO CHECK</label><input id="vtUrl" class="text-input mono" type="text" placeholder="https://example.com" spellcheck="false" required><label class="field-label body-label" for="vtKey">VIRUSTOTAL API KEY <span class="optional-label">NOT STORED</span></label><div class="key-row"><input id="vtKey" class="text-input mono" type="password" placeholder="Enter your VirusTotal API key" autocomplete="off" required><button class="scan-button" type="submit">Check report <span class="button-arrow">→</span></button></div><button type="button" id="useLastUrl" class="text-link muted-link">Use last analyzed URL <b>↗</b></button></form><div id="vtResults"></div></article><aside class="panel vt-boundary"><div class="boundary-icon">⇄</div><div class="eyebrow">CLEAR DATA BOUNDARY</div><h3>What this lookup does</h3><div class="boundary-row"><span class="boundary-check">✓</span><p>Requests an <b>existing</b> VirusTotal report only.</p></div><div class="boundary-row"><span class="boundary-check">✓</span><p>Keeps VT findings separate from local heuristic score.</p></div><div class="boundary-row"><span class="boundary-check">✓</span><p>Handles missing results, access limits, and API throttling.</p></div><div class="boundary-divider"></div><p class="boundary-caution">A clean report is not proof that a URL is safe. Provider coverage and report freshness vary.</p></aside></div>
+        </section>
+
+        <section class="view" data-view="reports">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> EXPORT CENTER / PDF</div><h1>Security <span>reports</span></h1><p class="heading-copy">Download a printable summary of a saved scan and its safety recommendations.</p></div>
+          <article class="panel table-panel report-panel"><div class="table-toolbar"><div><h2>Available reports</h2><p>Each report uses the saved analysis from local scan history.</p></div><span class="pdf-label">PDF · REPORTLAB</span></div><div id="reportList" class="report-list"><div class="empty-state"><span class="empty-glyph">▤</span><strong>No reports available yet</strong><p>Run a scan first; each saved scan can be exported as a PDF report.</p></div></div></article>
+          <div class="report-note"><span>ⓘ</span> Reports include analyzed input. Avoid scanning content you do not want saved locally.</div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>PHISHGUARD <b>·</b> DEFENSIVE ANALYSIS WORKSTATION</span><span>HEURISTICS ARE NOT A VERDICT</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="scanModal" class="modal-backdrop" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="eyebrow">SAVED SCAN DETAIL</div><h2 id="modalTitle">Scan detail</h2><div id="modalContent"></div></div></div>
+</body>
+</html>
