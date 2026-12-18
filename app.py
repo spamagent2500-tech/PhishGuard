@@ -32,6 +32,7 @@ def route_manifest():
 
 
 @app.get("/api/health")
+@app.get("/_app/health")
 def health():
     return jsonify({"ok": True, "service": "PhishGuard"})
 

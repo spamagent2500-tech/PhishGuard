@@ -92,6 +92,11 @@ class StorageAndRouteTests(unittest.TestCase):
         mock_vt.assert_called_once()
         self.assertEqual(mock_vt.call_args.args[1], "not-a-real-key")
 
+    def test_container_health_route_is_unauthenticated(self):
+        response = self.client.get("/_app/health")
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(cast(dict, response.get_json())["ok"])
+
     def test_invalid_protocol_is_rejected(self):
         response = self.client.post("/api/scan/url", json={"url":"ftp://example.com/file"})
         self.assertEqual(response.status_code, 400)

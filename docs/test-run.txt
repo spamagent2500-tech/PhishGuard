@@ -1,0 +1,14 @@
+test_email_detects_pressure_and_embedded_link_without_network (test_phishguard.AnalyzerTests.test_email_detects_pressure_and_embedded_link_without_network) ... ok
+test_email_redacts_obvious_labeled_secret (test_phishguard.AnalyzerTests.test_email_redacts_obvious_labeled_secret) ... ok
+test_ip_and_http_are_scored_and_explained (test_phishguard.AnalyzerTests.test_ip_and_http_are_scored_and_explained) ... ok
+test_userinfo_and_secret_query_are_removed_from_saved_url (test_phishguard.AnalyzerTests.test_userinfo_and_secret_query_are_removed_from_saved_url) ... ok
+test_container_health_route_is_unauthenticated (test_phishguard.StorageAndRouteTests.test_container_health_route_is_unauthenticated) ... ok
+test_invalid_protocol_is_rejected (test_phishguard.StorageAndRouteTests.test_invalid_protocol_is_rejected) ... ok
+test_sqlite_history_save_read_delete (test_phishguard.StorageAndRouteTests.test_sqlite_history_save_read_delete) ... ok
+test_url_scan_route_saves_and_returns_pdf (test_phishguard.StorageAndRouteTests.test_url_scan_route_saves_and_returns_pdf) ... ok
+test_virustotal_key_is_transient (test_phishguard.StorageAndRouteTests.test_virustotal_key_is_transient) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.041s
+
+OK

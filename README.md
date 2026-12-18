@@ -9,18 +9,31 @@ python3 -m pip install -r requirements.txt
 python3 app.py
 ```
 
-Open `http://localhost:3000`. Set `PORT` to change the listener port and `PHISHGUARD_DB` to choose another SQLite database path. In the managed preview, the app starts on the platform-provided port.
+Open `http://localhost:3000`. Set `PORT` to change the listener port and `PHISHGUARD_DB` to choose another SQLite database path. In the managed preview and container, the app honors the supplied port.
 
-## Included
+## Features
 
-The dashboard provides URL and email heuristic analysis, risk explanations and recommendations, passive DNS/RDAP context for direct URL scans, a SQLite-backed scan history, PDF reports, and an optional VirusTotal existing-report lookup. Scoring categories are low (0–29), medium (30–64), and high (65–100). Scores are heuristic indicators, not a verdict or safety guarantee.
+The dashboard provides URL and email heuristic analysis, clear risk explanations and recommendations, passive DNS/RDAP context for direct URL scans, SQLite-backed scan history, downloadable PDF reports, and an optional VirusTotal existing-report lookup. Scores are LOW (0–29), MEDIUM (30–64), or HIGH (65–100). Heuristics are indicators, not a verdict or safety guarantee.
 
-## Safety and privacy boundaries
+## Safety and privacy
 
-Analyzed sites are never opened, downloaded from, redirected to, or submitted automatically. Direct URL scans may query Cloudflare DNS-over-HTTPS and RDAP using the hostname only; the website itself is not fetched. Email links are scored locally without DNS requests. VirusTotal access is optional; it looks up an existing report only, and the API key is sent in a request header for that lookup and is not saved. VirusTotal receives the URL being queried.
+Analyzed sites are never opened, downloaded from, redirected to, or automatically submitted for scanning. Direct URL scans may query Cloudflare DNS-over-HTTPS and RDAP using the hostname only; the website itself is not fetched. Email links are scored locally without DNS requests. VirusTotal access is optional; it looks up an existing report only. The API key is sent in a request header for that lookup and is not saved. VirusTotal receives the URL being queried.
 
-Scan inputs and results are saved in the local SQLite database to support history and reports. Obvious credential-like labeled values in email text and sensitive URL query/fragment values are redacted before saving. Embedded URL user-info is stripped. Avoid pasting passwords, one-time codes, or secrets. The SQLite file is under `instance/` by default and excluded from Git.
+Scan inputs and results are saved in SQLite to support history and reports. Obvious credential-like labeled values in email text and sensitive URL query/fragment values are redacted before saving; embedded URL user-info is stripped. Avoid pasting passwords, one-time codes, or secrets. The local database file is excluded from Git.
 
-## Tests
+**Published-container note:** container filesystems are ephemeral, so SQLite history may be lost when a published container is replaced and is not shared across multiple instances. For durable production history, move persistence to a managed database or other persistent storage before relying on the published app for long-term records.
 
-Run `python3 -m unittest discover -s tests -v` for targeted tests covering analysis, secret redaction, scan APIs, local history, and PDF output.
+## Test evidence
+
+The screenshot below is rendered from the actual verbose `unittest` output captured for this project. It shows the targeted checks for URL/email analysis, credential redaction, SQLite history, scan endpoints, and PDF generation.
+
+![Screenshot of PhishGuard automated test results](docs/test-results.png)
+
+Raw captured output: [`docs/test-run.txt`](docs/test-run.txt).
+
+Re-run with:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 docs/render_test_screenshot.py
+```
